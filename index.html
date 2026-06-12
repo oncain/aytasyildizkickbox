@@ -1,0 +1,741 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Aytaş Yıldız Kickbox</title>
+<style>
+  :root{
+    --bg: #0b0b0d;
+    --bg-soft: #151517;
+    --red: #e0312c;
+    --red-dark: #9c1f1c;
+    --cream: #f3ede4;
+    --gray: #8a8a90;
+    --line: #2a2a2e;
+  }
+
+  *{margin:0; padding:0; box-sizing:border-box;}
+
+  html{scroll-behavior:smooth;}
+
+  body{
+    background: var(--bg);
+    color: var(--cream);
+    font-family: 'Helvetica Neue', Arial, sans-serif;
+    line-height: 1.6;
+    overflow-x: hidden;
+  }
+
+  h1,h2,h3{
+    font-family: 'Arial Black', Impact, sans-serif;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+  }
+
+  /* ===== HEADER ===== */
+  header{
+    position: fixed;
+    top:0; left:0; right:0;
+    z-index: 100;
+    display:flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 18px 6%;
+    background: rgba(11,11,13,0.85);
+    backdrop-filter: blur(6px);
+    border-bottom: 1px solid var(--line);
+  }
+
+  .logo{
+    font-weight: 900;
+    font-size: 1.4rem;
+    letter-spacing: 3px;
+  }
+  .logo span{color: var(--red);}
+
+  nav ul{
+    display:flex;
+    gap: 32px;
+    list-style:none;
+  }
+  nav a{
+    color: var(--cream);
+    text-decoration:none;
+    font-size: 0.85rem;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    font-weight: 600;
+    transition: color .2s;
+    position: relative;
+  }
+  nav a::after{
+    content:'';
+    position:absolute;
+    left:0; bottom:-6px;
+    width:0; height:2px;
+    background: var(--red);
+    transition: width .25s;
+  }
+  nav a:hover{color:var(--red);}
+  nav a:hover::after{width:100%;}
+
+  .menu-toggle{display:none; flex-direction:column; gap:5px; cursor:pointer; background:none; border:none;}
+  .menu-toggle span{width:26px; height:3px; background:var(--cream);}
+
+  /* ===== HERO ===== */
+  .hero{
+    height: 100vh;
+    display:flex;
+    flex-direction: column;
+    justify-content:center;
+    align-items:flex-start;
+    padding: 0 6%;
+    position: relative;
+    background:
+      linear-gradient(120deg, rgba(11,11,13,0.92) 30%, rgba(11,11,13,0.55) 100%),
+      repeating-linear-gradient(45deg, #161618 0 2px, #0b0b0d 2px 40px);
+  }
+
+  .hero::before{
+    content:'';
+    position:absolute;
+    top:0; right:-10%;
+    width: 60%;
+    height: 100%;
+    background: linear-gradient(180deg, var(--red) 0%, var(--red-dark) 100%);
+    clip-path: polygon(40% 0, 100% 0, 60% 100%, 0% 100%);
+    opacity: 0.18;
+    pointer-events:none;
+  }
+
+  .hero-eyebrow{
+    color: var(--red);
+    font-weight:700;
+    letter-spacing: 4px;
+    font-size: 0.85rem;
+    margin-bottom: 18px;
+    text-transform: uppercase;
+  }
+
+  .hero h1{
+    font-size: clamp(3rem, 9vw, 7rem);
+    line-height: 0.95;
+    max-width: 900px;
+    margin-bottom: 24px;
+  }
+  .hero h1 .accent{color: var(--red);}
+
+  .hero p{
+    max-width: 520px;
+    color: var(--gray);
+    font-size: 1.05rem;
+    margin-bottom: 36px;
+  }
+
+  .btn{
+    display:inline-block;
+    background: var(--red);
+    color: #0b0b0d;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    font-size: 0.85rem;
+    padding: 16px 38px;
+    text-decoration:none;
+    border: 2px solid var(--red);
+    transition: all .25s;
+  }
+  .btn:hover{
+    background: transparent;
+    color: var(--red);
+  }
+  .btn.outline{
+    background: transparent;
+    color: var(--cream);
+    border-color: var(--cream);
+    margin-left: 16px;
+  }
+  .btn.outline:hover{
+    background: var(--cream);
+    color: var(--bg);
+  }
+
+  .hero-visual{
+    position:absolute;
+    inset:0;
+    z-index: -1;
+    opacity: 0.35;
+    overflow:hidden;
+  }
+  .hero-visual svg{
+    position:absolute;
+    right:-5%;
+    top:0;
+    height:100%;
+    width:auto;
+  }
+
+  /* ===== SECTION GENERIC ===== */
+  section{
+    padding: 110px 6%;
+  }
+
+  .eyebrow{
+    color: var(--red);
+    font-weight:700;
+    letter-spacing: 4px;
+    font-size: 0.8rem;
+    text-transform: uppercase;
+    margin-bottom: 14px;
+  }
+
+  .section-title{
+    font-size: clamp(2rem, 5vw, 3.4rem);
+    margin-bottom: 50px;
+    max-width: 700px;
+  }
+
+  /* ===== ABOUT ===== */
+  .about{
+    background: var(--bg-soft);
+    border-top: 1px solid var(--line);
+    border-bottom: 1px solid var(--line);
+  }
+  .about-grid{
+    display:grid;
+    grid-template-columns: 1.1fr 0.9fr;
+    gap: 70px;
+    align-items:center;
+  }
+  .about-grid p{
+    color: var(--gray);
+    margin-bottom: 18px;
+    max-width: 520px;
+  }
+  .about-visual{
+    aspect-ratio: 4/5;
+    background: repeating-linear-gradient(135deg, var(--red-dark) 0 6px, #1a1a1c 6px 24px);
+    position:relative;
+    border: 1px solid var(--line);
+  }
+  .about-visual::after{
+    content:'AY';
+    position:absolute;
+    inset:0;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-size: 8rem;
+    font-weight:900;
+    color: rgba(243,237,228,0.08);
+    font-family:'Arial Black',Impact,sans-serif;
+  }
+
+  /* ===== SERVICES ===== */
+  .services-grid{
+    display:grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1px;
+    background: var(--line);
+    border: 1px solid var(--line);
+  }
+  .service-card{
+    background: var(--bg);
+    padding: 40px 32px;
+    transition: background .25s;
+  }
+  .service-card:hover{
+    background: var(--bg-soft);
+  }
+  .service-card .tag{
+    color: var(--red);
+    font-weight:800;
+    font-size: 0.75rem;
+    letter-spacing: 2px;
+    margin-bottom: 16px;
+    display:block;
+  }
+  .service-card h3{
+    font-size: 1.3rem;
+    margin-bottom: 12px;
+  }
+  .service-card p{
+    color: var(--gray);
+    font-size: 0.95rem;
+  }
+
+  /* ===== TRAINERS ===== */
+  .trainers{
+    background: var(--bg-soft);
+    border-top: 1px solid var(--line);
+    border-bottom: 1px solid var(--line);
+  }
+  .trainers-grid{
+    display:grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 30px;
+  }
+  .trainer-card{
+    border: 1px solid var(--line);
+    background: var(--bg);
+  }
+  .trainer-photo{
+    aspect-ratio: 1/1;
+    background: linear-gradient(135deg, #1c1c1e, #2a2a2e);
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-size: 3.5rem;
+    font-weight:900;
+    color: var(--red);
+    font-family:'Arial Black',Impact,sans-serif;
+    border-bottom: 1px solid var(--line);
+  }
+  .trainer-info{
+    padding: 22px 24px;
+  }
+  .trainer-info h3{
+    font-size: 1.1rem;
+    margin-bottom: 6px;
+  }
+  .trainer-info .role{
+    color: var(--red);
+    font-size: 0.75rem;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    font-weight:700;
+    margin-bottom: 10px;
+    display:block;
+  }
+  .trainer-info p{
+    color: var(--gray);
+    font-size: 0.9rem;
+  }
+
+  /* ===== PRICING ===== */
+  .pricing-grid{
+    display:grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 30px;
+  }
+  .price-card{
+    border: 1px solid var(--line);
+    padding: 44px 32px;
+    position:relative;
+    transition: border-color .25s, transform .25s;
+  }
+  .price-card:hover{
+    border-color: var(--red);
+    transform: translateY(-6px);
+  }
+  .price-card.featured{
+    border-color: var(--red);
+    background: var(--bg-soft);
+  }
+  .price-card .badge{
+    position:absolute;
+    top:-1px; right:-1px;
+    background: var(--red);
+    color: var(--bg);
+    font-size: 0.65rem;
+    font-weight:800;
+    letter-spacing: 2px;
+    padding: 6px 14px;
+    text-transform: uppercase;
+  }
+  .price-card h3{
+    font-size: 1.2rem;
+    margin-bottom: 6px;
+  }
+  .price-card .price{
+    font-size: 2.6rem;
+    font-weight:900;
+    color: var(--red);
+    margin: 18px 0;
+    font-family:'Arial Black',Impact,sans-serif;
+  }
+  .price-card .price span{
+    font-size: 1rem;
+    color: var(--gray);
+    font-weight:400;
+    text-transform: lowercase;
+  }
+  .price-card ul{
+    list-style:none;
+    margin: 24px 0 32px;
+    color: var(--gray);
+    font-size: 0.92rem;
+  }
+  .price-card li{
+    padding: 8px 0;
+    border-bottom: 1px solid var(--line);
+  }
+  .price-card li::before{
+    content:'— ';
+    color: var(--red);
+  }
+
+  /* ===== GALLERY ===== */
+  .gallery{
+    background: var(--bg-soft);
+    border-top: 1px solid var(--line);
+    border-bottom: 1px solid var(--line);
+  }
+  .gallery-grid{
+    display:grid;
+    grid-template-columns: repeat(4, 1fr);
+    grid-template-rows: repeat(2, 180px);
+    gap: 10px;
+  }
+  .gallery-grid div{
+    background: linear-gradient(135deg, #1a1a1c, #232325);
+    border: 1px solid var(--line);
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    color: var(--line);
+    font-size: 0.75rem;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+  }
+  .gallery-grid div:nth-child(1){grid-column: span 2; grid-row: span 2;}
+  .gallery-grid div:nth-child(4){grid-column: span 2;}
+
+  /* ===== CONTACT ===== */
+  .contact-grid{
+    display:grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 70px;
+  }
+  .contact-info .item{
+    margin-bottom: 28px;
+  }
+  .contact-info .item .label{
+    color: var(--red);
+    font-size: 0.75rem;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    font-weight: 700;
+    margin-bottom: 6px;
+    display:block;
+  }
+  .contact-info .item .value{
+    font-size: 1.1rem;
+  }
+  .contact-info .value, .contact-info .item p{
+    color: var(--cream);
+  }
+
+  form{
+    display:flex;
+    flex-direction:column;
+    gap: 18px;
+  }
+  form input, form textarea{
+    background: var(--bg-soft);
+    border: 1px solid var(--line);
+    color: var(--cream);
+    padding: 16px;
+    font-size: 0.95rem;
+    font-family: inherit;
+  }
+  form input:focus, form textarea:focus{
+    outline: none;
+    border-color: var(--red);
+  }
+  form textarea{resize: vertical; min-height: 130px;}
+  form button{
+    cursor:pointer;
+    font-family: inherit;
+  }
+
+  /* ===== FOOTER ===== */
+  footer{
+    padding: 40px 6%;
+    border-top: 1px solid var(--line);
+    display:flex;
+    justify-content: space-between;
+    align-items:center;
+    flex-wrap: wrap;
+    gap: 16px;
+    color: var(--gray);
+    font-size: 0.85rem;
+  }
+  footer .logo{font-size:1.1rem;}
+
+  /* ===== RESPONSIVE ===== */
+  @media (max-width: 900px){
+    nav ul{
+      position: fixed;
+      top: 64px; right: 0;
+      flex-direction: column;
+      background: var(--bg);
+      border-left: 1px solid var(--line);
+      border-bottom: 1px solid var(--line);
+      width: 220px;
+      padding: 24px;
+      gap: 20px;
+      transform: translateX(100%);
+      transition: transform .3s;
+    }
+    nav ul.open{transform: translateX(0);}
+    .menu-toggle{display:flex;}
+
+    .about-grid, .contact-grid{
+      grid-template-columns: 1fr;
+    }
+    .services-grid, .trainers-grid, .pricing-grid{
+      grid-template-columns: 1fr;
+    }
+    .gallery-grid{
+      grid-template-columns: repeat(2, 1fr);
+      grid-template-rows: repeat(4, 140px);
+    }
+    .gallery-grid div:nth-child(1){grid-column: span 2; grid-row: span 1;}
+    .gallery-grid div:nth-child(4){grid-column: span 1;}
+    .hero-stats{
+      position:static;
+      margin-top: 50px;
+      flex-wrap: wrap;
+    }
+    .hero-stats div{text-align:left;}
+    .btn.outline{margin-left:0; margin-top:12px; display:inline-block;}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="logo">AYTAŞ<span>YILDIZ</span></div>
+  <button class="menu-toggle" id="menuToggle" aria-label="Menü">
+    <span></span><span></span><span></span>
+  </button>
+  <nav>
+    <ul id="navMenu">
+      <li><a href="#hakkimizda">Hakkımızda</a></li>
+      <li><a href="#hizmetler">Hizmetler</a></li>
+      <li><a href="#egitmenler">Eğitmenler</a></li>
+      <li><a href="#paketler">Paketler</a></li>
+      <li><a href="#galeri">Galeri</a></li>
+      <li><a href="#iletisim">İletişim</a></li>
+    </ul>
+  </nav>
+</header>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-eyebrow">Aytaş Yıldız Kickbox Akademisi</div>
+  <h1>VURUŞ <br><span class="accent">YUMRUK.</span><br>DİSİPLİN.</h1>
+  <p>Her seviyeden sporcuya açık profesyonel kickbox eğitimi. Güç, hız ve teknik burada şekilleniyor — ringin içinde de dışında da.</p>
+  <div>
+    <a href="#iletisim" class="btn">Ücretsiz Deneme</a>
+    <a href="#hizmetler" class="btn outline">Programları Gör</a>
+  </div>
+  <div class="hero-visual" id="heroVisual">
+    <svg viewBox="0 0 600 800" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid slice">
+      <defs>
+        <linearGradient id="fadeMask" x1="0" y1="0" x2="1" y2="0">
+          <stop offset="0" stop-color="#0b0b0d" stop-opacity="1"/>
+          <stop offset="1" stop-color="#0b0b0d" stop-opacity="0"/>
+        </linearGradient>
+      </defs>
+      <g fill="none" stroke="#e0312c" stroke-width="2" opacity="0.5">
+        <path d="M150 600 L150 480 Q150 440 190 430 L260 410 Q280 405 300 420 L380 470" stroke-linecap="round"/>
+        <path d="M380 470 Q420 495 440 470 L470 410" stroke-linecap="round"/>
+        <circle cx="480" cy="385" r="28"/>
+        <path d="M150 600 L130 700 M170 600 L195 705" stroke-linecap="round"/>
+        <path d="M260 410 L240 320 Q235 300 255 290 L320 260" stroke-linecap="round"/>
+        <circle cx="335" cy="240" r="26"/>
+      </g>
+      <g fill="#e0312c" opacity="0.12">
+        <circle cx="480" cy="385" r="55"/>
+        <circle cx="335" cy="240" r="55"/>
+      </g>
+      <g stroke="#f3ede4" stroke-width="1" opacity="0.07">
+        <line x1="0" y1="100" x2="600" y2="100"/>
+        <line x1="0" y1="250" x2="600" y2="250"/>
+        <line x1="0" y1="400" x2="600" y2="400"/>
+        <line x1="0" y1="550" x2="600" y2="550"/>
+        <line x1="0" y1="700" x2="600" y2="700"/>
+      </g>
+      <rect x="0" y="0" width="200" height="800" fill="url(#fadeMask)"/>
+    </svg>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section class="about" id="hakkimizda">
+  <div class="about-grid">
+    <div>
+      <div class="eyebrow">Hakkımızda</div>
+      <h2 class="section-title">Salon Değil, Antrenman Kültürü</h2>
+      <p>Aytaş Yıldız Kickbox Akademisi, amatörden profesyonele her sporcunun kendi sınırlarını zorlayabileceği bir ortam sunar. Modern ekipmanlarımız ve deneyimli kadromuzla, ister rekabetçi müsabaka hazırlığı ister fit kalmak için antrenman yapın, programlarımız size özel kurgulanır.</p>
+      <p>Teknik çalışmadan kondisyona, ringden saha içi sparring antrenmanlarına kadar her detay sporcunun gelişimi için planlanır.</p>
+      <a href="#egitmenler" class="btn">Eğitmenleri Tanı</a>
+    </div>
+    <div class="about-visual"></div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section id="hizmetler">
+  <div class="eyebrow">Hizmetler</div>
+  <h2 class="section-title">Programlarımız</h2>
+  <div class="services-grid">
+    <div class="service-card">
+      <span class="tag">01 — TEKNİK</span>
+      <h3>Kickbox Temel & İleri Teknik</h3>
+      <p>Vuruş, tekme, blok ve kombinasyonlar üzerine yapılandırılmış, seviyeye göre ilerleyen ders programı.</p>
+    </div>
+    <div class="service-card">
+      <span class="tag">02 — KONDİSYON</span>
+      <h3>Fitness Kickbox</h3>
+      <p>Yağ yakımı ve genel kondisyon hedefleyen, yüksek tempolu grup antrenmanları.</p>
+    </div>
+    <div class="service-card">
+      <span class="tag">03 — SPARRING</span>
+      <h3>Kontrollü Sparring</h3>
+      <p>Eğitmen gözetiminde, koruyucu ekipmanla gerçekleştirilen kontrollü dövüş pratikleri.</p>
+    </div>
+    <div class="service-card">
+      <span class="tag">04 — MÜSABAKA</span>
+      <h3>Müsabaka Hazırlığı</h3>
+      <p>Turnuva ve maçlara yönelik bireysel performans ve strateji planlaması.</p>
+    </div>
+    <div class="service-card">
+      <span class="tag">05 — ÇOCUK</span>
+      <h3>Çocuk & Genç Kickbox</h3>
+      <p>7-16 yaş arası, disiplin ve öz güven odaklı eğlenceli eğitim programları.</p>
+    </div>
+    <div class="service-card">
+      <span class="tag">06 — ÖZEL</span>
+      <h3>Birebir Özel Ders</h3>
+      <p>Bireysel hedeflere göre kişiselleştirilmiş, yoğun antrenman seansları.</p>
+    </div>
+  </div>
+</section>
+
+<!-- TRAINERS -->
+<section class="trainers" id="egitmenler">
+  <div class="eyebrow">Kadromuz</div>
+  <h2 class="section-title">Eğitmenler</h2>
+  <div class="trainers-grid" style="grid-template-columns: 1fr; max-width: 380px;">
+    <div class="trainer-card">
+      <div class="trainer-photo">AY</div>
+      <div class="trainer-info">
+        <h3>Aytaş Yıldız</h3>
+        <span class="role">Kurucu — Baş Eğitmen</span>
+        <p>15 yıllık aktif müsabaka geçmişi ve ulusal düzeyde antrenörlük deneyimi.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PRICING -->
+<section id="paketler">
+  <div class="eyebrow">Üyelik</div>
+  <h2 class="section-title">Paketler</h2>
+  <div class="pricing-grid">
+    <div class="price-card">
+      <h3>Başlangıç</h3>
+      <div class="price">₺900<span>/ay</span></div>
+      <ul>
+        <li>Haftada 2 grup dersi</li>
+        <li>Soyunma odası kullanımı</li>
+        <li>Temel ekipman desteği</li>
+      </ul>
+      <a href="#iletisim" class="btn outline" style="margin-left:0;">Hemen Başla</a>
+    </div>
+    <div class="price-card featured">
+      <span class="badge">En Çok Tercih Edilen</span>
+      <h3>Performans</h3>
+      <div class="price">₺3.000<span>/ay</span></div>
+      <ul>
+        <li>Sınırsız grup dersi</li>
+        <li>Aylık 1 sparring seansı</li>
+        <li>Beslenme & antrenman danışmanlığı</li>
+        <li>Ekipman dolabı</li>
+      </ul>
+      <a href="#iletisim" class="btn" style="margin-left:0;">Hemen Başla</a>
+    </div>
+    <div class="price-card">
+      <h3>Profesyonel</h3>
+      <div class="price">₺2.400<span>/ay</span></div>
+      <ul>
+        <li>Sınırsız grup dersi</li>
+        <li>Haftalık birebir özel ders</li>
+        <li>Müsabaka hazırlık programı</li>
+        <li>Öncelikli sparring erişimi</li>
+      </ul>
+      <a href="#iletisim" class="btn outline" style="margin-left:0;">Hemen Başla</a>
+    </div>
+  </div>
+</section>
+
+<!-- GALLERY -->
+<section class="gallery" id="galeri">
+  <div class="eyebrow">Salon</div>
+  <h2 class="section-title">Galeri</h2>
+  <div class="gallery-grid">
+    <div>Antrenman Alanı</div>
+    <div>Ring</div>
+    <div>Ekipmanlar</div>
+    <div>Grup Dersi</div>
+    <div>Sparring</div>
+    <div>Soyunma Odası</div>
+    <div>Müsabaka</div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="iletisim">
+  <div class="eyebrow">İletişim</div>
+  <h2 class="section-title">Bize Ulaşın</h2>
+  <div class="contact-grid">
+    <div class="contact-info">
+      <div class="item">
+        <span class="label">Adres</span>
+        <span class="value">Kavaklı, İstanbul Cd. No:66, 34520 Beylikdüzü/İstanbul</span>
+      </div>
+      <div class="item">
+        <span class="label">Telefon</span>
+        <span class="value">0542 580 66 92</span>
+      </div>
+      <div class="item">
+        <span class="label">E-posta</span>
+        <span class="value">info@aytasyildizkickbox.com</span>
+      </div>
+      <div class="item">
+        <span class="label">Çalışma Saatleri</span>
+        <p>Hafta içi: 09:00 - 22:00<br>Hafta sonu: 10:00 - 18:00</p>
+      </div>
+    </div>
+    <form action="https://formspree.io/f/YOUR_FORM_ID" method="POST">
+      <input type="text" name="name" placeholder="Adınız" required>
+      <input type="email" name="email" placeholder="E-posta adresiniz" required>
+      <input type="tel" name="phone" placeholder="Telefon numaranız">
+      <textarea name="message" placeholder="Mesajınız" required></textarea>
+      <button type="submit" class="btn" style="margin-left:0;">Gönder</button>
+    </form>
+  </div>
+</section>
+
+<footer>
+  <div class="logo">AYTAŞ<span>YILDIZ</span></div>
+  <div>© 2026 Aytaş Yıldız Kickbox Akademisi. Tüm hakları saklıdır.</div>
+</footer>
+
+<script>
+  const toggle = document.getElementById('menuToggle');
+  const menu = document.getElementById('navMenu');
+  toggle.addEventListener('click', () => {
+    menu.classList.toggle('open');
+  });
+  document.querySelectorAll('#navMenu a').forEach(link => {
+    link.addEventListener('click', () => menu.classList.remove('open'));
+  });
+</script>
+
+</body>
+</html>
